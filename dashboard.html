@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FoodConnect Dashboard — Manage food donations, volunteer pickups, and NGO requests.">
+  <title>Dashboard — FoodConnect</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <!-- Page Loader -->
+  <div class="page-loader" id="pageLoader">
+    <div class="loader-content">
+      <div class="loader-logo">🍃</div>
+      <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- Scroll Progress -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-brand">
+        <div class="logo-icon">🍃</div>
+        FoodConnect
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="dashboard.html" class="active">Dashboard</a>
+        <a href="impact.html">Impact Stats</a>
+      </div>
+      <div class="nav-cta">
+        <a href="login.html" class="btn btn-ghost">Log in</a>
+        <a href="login.html" class="btn btn-primary btn-spring ripple-effect">Get Started</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-content">
+    <div class="dashboard-page">
+      <!-- Dashboard Header -->
+      <div class="dashboard-header">
+        <div class="container">
+          <div class="dashboard-header-inner hero-cinematic">
+            <div class="dashboard-welcome">
+              <h2>Welcome back, <span class="text-gradient" id="userName">Alex</span> 👋</h2>
+              <p>Here's an overview of your food rescue activity</p>
+            </div>
+            <div class="dashboard-header-actions">
+              <div class="role-switcher" id="roleSwitcher">
+                <button class="role-switch-btn active" data-role="donor">
+                  <span>🏪</span> Donor
+                </button>
+                <button class="role-switch-btn" data-role="volunteer">
+                  <span>🚗</span> Volunteer
+                </button>
+                <button class="role-switch-btn" data-role="ngo">
+                  <span>🏛️</span> NGO
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dashboard-body">
+        <div class="container">
+          <!-- DONOR DASHBOARD -->
+          <div id="donorDashboard">
+            <div class="stat-cards">
+              <div class="stat-card magnetic-card" data-animate="fade-up" data-delay="1">
+                <div class="stat-icon green">📦</div>
+                <div class="stat-value" data-target="127">0</div>
+                <div class="stat-label">Total Donations</div>
+                <div class="stat-change up">↑ 12% this month</div>
+              </div>
+              <div class="stat-card magnetic-card" data-animate="fade-up" data-delay="2">
+                <div class="stat-icon amber">🍽️</div>
+                <div class="stat-value" data-target="1480">0</div>
+                <div class="stat-label">Meals Donated</div>
+                <div class="stat-change up">↑ 8% this month</div>
+              </div>
+              <div class="stat-card magnetic-card" data-animate="fade-up" data-delay="3">
+                <div class="stat-icon blue">🏛️</div>
+                <div class="stat-value" data-target="14">0</div>
+                <div class="stat-label">NGOs Served</div>
+                <div class="stat-change up">↑ 2 new</div>
+              </div>
+              <div class="stat-card magnetic-card" data-animate="fade-up" data-delay="4">
+                <div class="stat-icon rose">⭐</div>
+                <div class="stat-value">4.9</div>
+                <div class="stat-label">Trust Rating</div>
+                <div class="stat-change up">Excellent</div>
+              </div>
+            </div>
+
+            <div class="dashboard-grid">
+              <div class="dash-card" data-animate="fade-up" data-delay="2">
+                <div class="dash-card-header">
+                  <h3>📋 List Surplus Food</h3>
+                  <span class="tag tag-emerald">New Listing</span>
+                </div>
+                <div class="dash-card-body">
+                  <form class="food-form" id="foodForm">
+                    <div class="form-group">
+                      <label class="form-label" for="foodName">Food Item Name</label>
+                      <input type="text" class="form-input" id="foodName" placeholder="e.g., Biryani, Sandwiches, Salad">
+                    </div>
+                    <div class="form-grid">
+                      <div class="form-group">
+                        <label class="form-label" for="quantity">Quantity (servings)</label>
+                        <input type="number" class="form-input" id="quantity" placeholder="e.g., 25" min="1">
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label" for="expiry">Best Before</label>
+                        <input type="time" class="form-input" id="expiry" value="18:00">
+                      </div>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Upload Photo</label>
+                      <div class="photo-upload" id="photoUpload">
+                        <div class="upload-icon">📷</div>
+                        <p>Click to upload or drag & drop</p>
+                        <span>PNG, JPG up to 5MB</span>
+                      </div>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="pickupAddr">Pickup Address</label>
+                      <input type="text" class="form-input" id="pickupAddr" placeholder="Enter pickup location">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="notes">Additional Notes</label>
+                      <textarea class="form-input" id="notes" placeholder="Any dietary info, packaging details, etc." rows="3"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-spring ripple-effect" style="width:100%;">
+                      📤 Publish Listing
+                    </button>
+                  </form>
+                </div>
+              </div>
+
+              <div class="dash-card" data-animate="fade-up" data-delay="4">
+                <div class="dash-card-header">
+                  <h3>📜 Your Recent Listings</h3>
+                  <button class="btn btn-ghost btn-sm">View All</button>
+                </div>
+                <div class="dash-card-body">
+                  <div class="listing-item">
+                    <div class="listing-thumb">🍲</div>
+                    <div class="listing-info"><h4>Vegetable Biryani</h4><p>30 servings • Picked up 2 hours ago</p></div>
+                    <span class="tag tag-emerald">Delivered</span>
+                  </div>
+                  <div class="listing-item">
+                    <div class="listing-thumb">🥗</div>
+                    <div class="listing-info"><h4>Fresh Garden Salad</h4><p>15 servings • Pickup scheduled</p></div>
+                    <span class="tag tag-warning">Pending</span>
+                  </div>
+                  <div class="listing-item">
+                    <div class="listing-thumb">🥖</div>
+                    <div class="listing-info"><h4>Artisan Bread Basket</h4><p>20 servings • Delivered yesterday</p></div>
+                    <span class="tag tag-emerald">Delivered</span>
+                  </div>
+                  <div class="listing-item">
+                    <div class="listing-thumb">🍛</div>
+                    <div class="listing-info"><h4>Dal Makhani</h4><p>40 servings • Delivered 2 days ago</p></div>
+                    <span class="tag tag-emerald">Delivered</span>
+                  </div>
+                  <div class="listing-item">
+                    <div class="listing-thumb">🍎</div>
+                    <div class="listing-info"><h4>Fresh Fruit Box</h4><p>10 boxes • Awaiting volunteer</p></div>
+                    <span class="tag tag-slate">Open</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- VOLUNTEER DASHBOARD -->
+          <div id="volunteerDashboard" style="display:none;">
+            <div class="stat-cards">
+              <div class="stat-card magnetic-card" data-animate="fade-up" data-delay="1">
+                <div class="stat-icon green">🚗</div>
+                <div class="stat-value" data-target="48">0</div>
+                <div class="stat-label">Pickups Completed</div>
+                <div class="stat-change up">↑ 5 this week</div>
+              </div>
+              <div class="stat-card magnetic-card" data-animate="fade-up" data-delay="2">
+                <div class="stat-icon amber">📍</div>
+                <div class="stat-value" data-target="6">0</div>
+                <div class="stat-label">Pending Pickups</div>
+                <div class="stat-change">Nearby</div>
+              </div>
+              <div class="stat-card magnetic-card" data-animate="fade-up" data-delay="3">
+                <div class="stat-icon blue">⏱️</div>
+                <div class="stat-value">32m</div>
+                <div class="stat-label">Avg. Delivery Time</div>
+                <div class="stat-change up">↓ 3m faster</div>
+              </div>
+              <div class="stat-card magnetic-card" data-animate="fade-up" data-delay="4">
+                <div class="stat-icon rose">🏆</div>
+                <div class="stat-value">#7</div>
+                <div class="stat-label">Leaderboard Rank</div>
+                <div class="stat-change up">↑ 3 spots</div>
+              </div>
+            </div>
+
+            <div class="dashboard-grid">
+              <div class="dash-card" data-animate="fade-up" data-delay="2">
+                <div class="dash-card-header">
+                  <h3>🗺️ Pickup Map</h3>
+                  <div style="display:flex; gap: 8px;">
+                    <span class="tag tag-emerald">6 Active</span>
+                    <button class="btn btn-ghost btn-sm">Refresh</button>
+                  </div>
+                </div>
+                <div class="dash-card-body">
+                  <div class="map-container bg-grid">
+                    <div class="map-placeholder">
+                      <div class="map-icon">🗺️</div>
+                      <p>Interactive pickup map</p>
+                      <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-top:8px;">
+                        <div style="display:flex; align-items:center; gap:6px; background:white; padding:8px 14px; border-radius:var(--radius-full); box-shadow:var(--shadow-md); font-size:13px;">
+                          <span style="width:8px;height:8px;border-radius:50%;background:#dc2626;"></span> Urgent (2)
+                        </div>
+                        <div style="display:flex; align-items:center; gap:6px; background:white; padding:8px 14px; border-radius:var(--radius-full); box-shadow:var(--shadow-md); font-size:13px;">
+                          <span style="width:8px;height:8px;border-radius:50%;background:var(--emerald-500);"></span> Normal (4)
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="dash-card" data-animate="fade-up" data-delay="4">
+                <div class="dash-card-header">
+                  <h3>📋 Pending Pickups</h3>
+                  <button class="btn btn-ghost btn-sm">Sort by Distance</button>
+                </div>
+                <div class="dash-card-body">
+                  <div class="pickup-list">
+                    <div class="pickup-item">
+                      <div class="pickup-marker urgent">🔴</div>
+                      <div class="pickup-info"><h4>Spice Kitchen — 25 meals</h4><p>0.8 km away • Expires in 45 min</p></div>
+                      <div class="pickup-actions"><button class="btn btn-primary btn-sm btn-spring ripple-effect">Accept</button></div>
+                    </div>
+                    <div class="pickup-item">
+                      <div class="pickup-marker urgent">🔴</div>
+                      <div class="pickup-info"><h4>The Green Café — 12 meals</h4><p>1.2 km away • Expires in 1 hr</p></div>
+                      <div class="pickup-actions"><button class="btn btn-primary btn-sm btn-spring ripple-effect">Accept</button></div>
+                    </div>
+                    <div class="pickup-item">
+                      <div class="pickup-marker normal">🟢</div>
+                      <div class="pickup-info"><h4>Baker's Corner — 30 breads</h4><p>2.1 km away • Available until 6 PM</p></div>
+                      <div class="pickup-actions"><button class="btn btn-primary btn-sm btn-spring ripple-effect">Accept</button></div>
+                    </div>
+                    <div class="pickup-item">
+                      <div class="pickup-marker normal">🟢</div>
+                      <div class="pickup-info"><h4>Fresh Mart — 10 fruit boxes</h4><p>3.0 km away • Available until 7 PM</p></div>
+                      <div class="pickup-actions"><button class="btn btn-primary btn-sm btn-spring ripple-effect">Accept</button></div>
+                    </div>
+                    <div class="pickup-item">
+                      <div class="pickup-marker normal">🟢</div>
+                      <div class="pickup-info"><h4>Grandma's Kitchen — 18 meals</h4><p>3.5 km away • Available until 8 PM</p></div>
+                      <div class="pickup-actions"><button class="btn btn-primary btn-sm btn-spring ripple-effect">Accept</button></div>
+                    </div>
+                    <div class="pickup-item">
+                      <div class="pickup-marker normal">🟢</div>
+                      <div class="pickup-info"><h4>Hotel Sunrise — 50 meals</h4><p>4.2 km away • Available until 9 PM</p></div>
+                      <div class="pickup-actions"><button class="btn btn-primary btn-sm btn-spring ripple-effect">Accept</button></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- NGO DASHBOARD -->
+          <div id="ngoDashboard" style="display:none;">
+            <div class="stat-cards">
+              <div class="stat-card magnetic-card" data-animate="fade-up" data-delay="1">
+                <div class="stat-icon green">🍽️</div>
+                <div class="stat-value" data-target="3240">0</div>
+                <div class="stat-label">Meals Received</div>
+                <div class="stat-change up">↑ 15% this month</div>
+              </div>
+              <div class="stat-card magnetic-card" data-animate="fade-up" data-delay="2">
+                <div class="stat-icon amber">📋</div>
+                <div class="stat-value" data-target="8">0</div>
+                <div class="stat-label">Active Requests</div>
+                <div class="stat-change">3 matched</div>
+              </div>
+              <div class="stat-card magnetic-card" data-animate="fade-up" data-delay="3">
+                <div class="stat-icon blue">👥</div>
+                <div class="stat-value" data-target="420">0</div>
+                <div class="stat-label">Families Served</div>
+                <div class="stat-change up">↑ 28 this week</div>
+              </div>
+              <div class="stat-card magnetic-card" data-animate="fade-up" data-delay="4">
+                <div class="stat-icon rose">🤝</div>
+                <div class="stat-value" data-target="23">0</div>
+                <div class="stat-label">Donor Partners</div>
+                <div class="stat-change up">↑ 4 new</div>
+              </div>
+            </div>
+
+            <div class="dashboard-grid">
+              <div class="dash-card" data-animate="fade-up" data-delay="2">
+                <div class="dash-card-header">
+                  <h3>📝 New Food Request</h3>
+                  <span class="tag tag-emerald">Request Portal</span>
+                </div>
+                <div class="dash-card-body">
+                  <form id="requestForm">
+                    <div class="form-group">
+                      <label class="form-label" for="reqType">Request Type</label>
+                      <select class="form-input" id="reqType">
+                        <option value="">Select category...</option>
+                        <option value="cooked">Cooked Meals</option>
+                        <option value="raw">Raw Ingredients</option>
+                        <option value="packaged">Packaged Food</option>
+                        <option value="produce">Fresh Produce</option>
+                        <option value="dairy">Dairy Products</option>
+                      </select>
+                    </div>
+                    <div class="form-grid">
+                      <div class="form-group">
+                        <label class="form-label" for="reqQty">People to Serve</label>
+                        <input type="number" class="form-input" id="reqQty" placeholder="e.g., 50" min="1">
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label" for="reqUrgency">Urgency</label>
+                        <select class="form-input" id="reqUrgency">
+                          <option value="low">Low — Within a week</option>
+                          <option value="medium">Medium — Within 2 days</option>
+                          <option value="high">High — Within 24 hours</option>
+                          <option value="critical">Critical — ASAP</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="reqDetails">Specific Needs</label>
+                      <textarea class="form-input" id="reqDetails" placeholder="Dietary requirements, allergies, preferred food types..." rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="deliveryAddr">Delivery Address</label>
+                      <input type="text" class="form-input" id="deliveryAddr" placeholder="Enter delivery location">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-spring ripple-effect" style="width:100%;">
+                      📤 Submit Request
+                    </button>
+                  </form>
+                </div>
+              </div>
+
+              <div class="dash-card" data-animate="fade-up" data-delay="4">
+                <div class="dash-card-header">
+                  <h3>📦 Active Requests</h3>
+                  <button class="btn btn-ghost btn-sm">View All</button>
+                </div>
+                <div class="dash-card-body">
+                  <div class="request-list">
+                    <div class="request-item">
+                      <div class="request-icon">🍲</div>
+                      <div class="request-info"><h4>Cooked Meals for 50</h4><p>Submitted 3 hrs ago • 2 donors matched</p></div>
+                      <span class="tag tag-emerald">Matched</span>
+                    </div>
+                    <div class="request-item">
+                      <div class="request-icon">🥦</div>
+                      <div class="request-info"><h4>Fresh Produce for 100 families</h4><p>Submitted yesterday • Searching donors</p></div>
+                      <span class="tag tag-warning">Searching</span>
+                    </div>
+                    <div class="request-item">
+                      <div class="request-icon">🥛</div>
+                      <div class="request-info"><h4>Dairy — Milk & Yogurt</h4><p>Submitted 2 days ago • 1 donor matched</p></div>
+                      <span class="tag tag-emerald">Matched</span>
+                    </div>
+                    <div class="request-item">
+                      <div class="request-icon">🍞</div>
+                      <div class="request-info"><h4>Bread & Bakery Items</h4><p>Submitted 3 days ago • Delivery incoming</p></div>
+                      <span class="tag tag-emerald">In Transit</span>
+                    </div>
+                    <div class="request-item">
+                      <div class="request-icon">🥫</div>
+                      <div class="request-info"><h4>Packaged Dry Food</h4><p>Submitted last week • Fulfilled</p></div>
+                      <span class="tag tag-slate">Completed</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Activity Feed -->
+            <div class="dash-card" data-animate="fade-up" data-delay="3" style="margin-top: var(--space-xl);">
+              <div class="dash-card-header">
+                <h3>🔔 Recent Activity</h3>
+                <button class="btn btn-ghost btn-sm">Mark all read</button>
+              </div>
+              <div class="dash-card-body">
+                <div class="activity-feed">
+                  <div class="activity-item">
+                    <div class="activity-dot green"></div>
+                    <div><p><strong>Spice Kitchen</strong> matched your request for cooked meals (50 servings).</p><time>10 minutes ago</time></div>
+                  </div>
+                  <div class="activity-item">
+                    <div class="activity-dot amber"></div>
+                    <div><p>Volunteer <strong>Alex J.</strong> accepted the pickup for your bread request.</p><time>1 hour ago</time></div>
+                  </div>
+                  <div class="activity-item">
+                    <div class="activity-dot blue"></div>
+                    <div><p>Your dairy request has been fulfilled — 50L milk delivered from <strong>Green Dairy Farm</strong>.</p><time>Yesterday, 4:30 PM</time></div>
+                  </div>
+                  <div class="activity-item">
+                    <div class="activity-dot green"></div>
+                    <div><p>New donor <strong>Hotel Sunrise</strong> registered in your area. Available for partnerships.</p><time>2 days ago</time></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/animations.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
